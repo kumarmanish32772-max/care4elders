@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Care4Elders - Elderly Care Platform</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f9f9f9; }
+    header { background: #4CAF50; color: white; padding: 15px; text-align: center; }
+    nav { background: #333; padding: 10px; text-align: center; }
+    nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+    .container { width: 90%; margin: auto; padding: 20px; }
+    .card { background: white; padding: 20px; margin: 15px 0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    h2 { color: #333; }
+    button { background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #45a049; }
+    footer { background: #333; color: white; text-align: center; padding: 15px; margin-top: 20px; }
+    input, select { padding: 8px; margin: 5px 0; width: 100%; border: 1px solid #ccc; border-radius: 5px; }
+    #wallet-balance { font-size: 1.2em; font-weight: bold; color: #4CAF50; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Care4Elders</h1>
+  <p>Trusted Elderly Care & Part-Time Job Platform</p>
+</header>
+
+<nav>
+  <a href="#services">Services</a>
+  <a href="#job">Join as Caregiver</a>
+  <a href="#wallet">Wallet</a>
+  <a href="#login">Login</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+
+  <div class="card" id="login">
+    <h2>Login / Register</h2>
+    <p>Login to access wallet and booking system.</p>
+    <input type="text" id="username" placeholder="Enter Username">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+    <p id="login-status" style="color:red;"></p>
+  </div>
+
+  <div class="card" id="services">
+    <h2>For Clients</h2>
+    <p>Book a caretaker or nurse as per your need – hourly, daily or monthly.</p>
+    <ul>
+      <li>👩‍⚕️ Caretaker - From ₹200 per hour</li>
+      <li>🏥 Nurse Visit - From ₹500 per visit</li>
+      <li>🛏️ Live-in Caretaker - From ₹18,000/month</li>
+    </ul>
+    <button onclick="bookService(200)">Book 1 Hour Caretaker</button>
+    <button onclick="bookService(500)">Book Nurse Visit</button>
+  </div>
+
+  <div class="card" id="job">
+    <h2>For Caregivers (Part-Time Job)</h2>
+    <p>Work on your schedule! If you have 1 hour, 3 hours, or a full day – choose work as per your time.</p>
+    <ol>
+      <li>Register with ID verification</li>
+      <li>Set your available hours</li>
+      <li>Get bookings and earn instantly</li>
+    </ol>
+    <button>Register as Caregiver</button>
+  </div>
+
+  <div class="card" id="wallet">
+    <h2>Wallet System (Demo)</h2>
+    <p>💰 Clients add money to wallet → Book caretaker → Payment released to caregiver wallet after service.</p>
+    <p id="wallet-balance">Wallet Balance: ₹0</p>
+    <input type="number" id="amount" placeholder="Enter amount to add">
+    <button onclick="addMoney()">Add Money</button>
+  </div>
+
+  <div class="card" id="contact">
+    <h2>Contact Us</h2>
+    <p>📍 Location: Your City</p>
+    <p>📞 Phone: +91-XXXXXXXXXX</p>
+    <p>📲 WhatsApp: <a href="https://wa.me/91XXXXXXXXXX">Chat with Us</a></p>
+    <p>📧 Email: info@care4elders.in</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2025 Care4Elders | All Rights Reserved</p>
+</footer>
+
+<script>
+  let wallet = 0;
+  let loggedIn = false;
+
+  function login() {
+    const user = document.getElementById('username').value;
+    const pass = document.getElementById('password').value;
+    if(user && pass){
+      loggedIn = true;
+      document.getElementById('login-status').style.color = 'green';
+      document.getElementById('login-status').innerText = "Login Successful!";
+    } else {
+      document.getElementById('login-status').innerText = "Please enter valid credentials.";
+    }
+  }
+
+  function addMoney() {
+    if(!loggedIn){
+      alert("Please login first!");
+      return;
+    }
+    let amt = parseInt(document.getElementById('amount').value);
+    if(amt > 0){
+      wallet += amt;
+      document.getElementById('wallet-balance').innerText = "Wallet Balance: ₹" + wallet;
+    } else {
+      alert("Enter valid amount");
+    }
+  }
+
+  function bookService(cost){
+    if(!loggedIn){
+      alert("Please login first!");
+      return;
+    }
+    if(wallet >= cost){
+      wallet -= cost;
+      document.getElementById('wallet-balance').innerText = "Wallet Balance: ₹" + wallet;
+      alert("Service booked successfully! Caregiver will be assigned.");
+    } else {
+      alert("Insufficient wallet balance. Please add money.");
+    }
+  }
+</script>
+
+</body>
+</html>
